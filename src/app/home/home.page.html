@@ -1,20 +1,45 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mi ubicación</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <section class="location-view">
+    <ion-icon name="location-outline" class="main-icon"></ion-icon>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+    <h1>Ubicación actual</h1>
+
+    <ion-button expand="block" (click)="obtenerUbicacion()" [disabled]="loading">
+      <ion-icon slot="start" name="refresh-outline"></ion-icon>
+      Obtener ubicación
+    </ion-button>
+
+    <div class="loading" *ngIf="loading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Buscando ubicación...</p>
+    </div>
+
+    <ion-text color="danger" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </ion-text>
+
+    <ion-card *ngIf="latitude !== null && longitude !== null">
+      <ion-card-header>
+        <ion-card-title>Coordenadas</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p><strong>Latitud:</strong> {{ latitude }}</p>
+        <p><strong>Longitud:</strong> {{ longitude }}</p>
+        <p *ngIf="accuracy !== null">
+          <strong>Precisión:</strong> {{ accuracy | number:'1.0-0' }} metros
+        </p>
+
+        <ion-button expand="block" fill="outline" (click)="abrirEnMapa()">
+          Ver en Google Maps
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </section>
 </ion-content>
